@@ -1,0 +1,122 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 20 10% 4%;
+    --foreground: 35 30% 90%;
+
+    --card: 20 12% 8%;
+    --card-foreground: 35 30% 90%;
+
+    --popover: 20 12% 8%;
+    --popover-foreground: 35 30% 90%;
+
+    --primary: 32 60% 58%;
+    --primary-foreground: 20 10% 4%;
+
+    --secondary: 25 15% 14%;
+    --secondary-foreground: 35 25% 80%;
+
+    --muted: 20 10% 12%;
+    --muted-foreground: 30 10% 50%;
+
+    --accent: 36 50% 45%;
+    --accent-foreground: 20 10% 4%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 25 12% 16%;
+    --input: 25 12% 16%;
+    --ring: 32 60% 58%;
+
+    --radius: 0.75rem;
+
+    --gold: 36 70% 55%;
+    --gold-muted: 36 30% 35%;
+    --warm-cream: 35 40% 88%;
+    --espresso: 20 40% 12%;
+    --mocha: 25 35% 20%;
+
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'DM Sans', sans-serif;
+
+    --gradient-hero: linear-gradient(180deg, hsla(20, 10%, 4%, 0) 0%, hsla(20, 10%, 4%, 0.8) 60%, hsl(20, 10%, 4%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(32, 60%, 58%) 0%, hsl(36, 70%, 55%) 50%, hsl(28, 50%, 45%) 100%);
+    --gradient-card: linear-gradient(145deg, hsla(25, 15%, 14%, 0.8) 0%, hsla(20, 12%, 8%, 0.9) 100%);
+    --gradient-glass: linear-gradient(135deg, hsla(35, 30%, 90%, 0.06) 0%, hsla(35, 30%, 90%, 0.02) 100%);
+
+    --shadow-gold: 0 4px 30px hsla(32, 60%, 58%, 0.15);
+    --shadow-elevated: 0 20px 60px hsla(0, 0%, 0%, 0.5);
+
+    --sidebar-background: 20 10% 6%;
+    --sidebar-foreground: 35 30% 90%;
+    --sidebar-primary: 32 60% 58%;
+    --sidebar-primary-foreground: 20 10% 4%;
+    --sidebar-accent: 25 15% 14%;
+    --sidebar-accent-foreground: 35 25% 80%;
+    --sidebar-border: 25 12% 16%;
+    --sidebar-ring: 32 60% 58%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: var(--gradient-glass);
+    border: 1px solid hsla(35, 30%, 90%, 0.08);
+    backdrop-filter: blur(12px);
+  }
+
+  .gradient-text {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hover-glow {
+    transition: box-shadow 0.4s ease, transform 0.4s ease;
+  }
+  .hover-glow:hover {
+    box-shadow: var(--shadow-gold);
+    transform: translateY(-2px);
+  }
+
+  .section-padding {
+    @apply px-6 md:px-12 lg:px-20 xl:px-32;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(20, 10%, 4%);
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(25, 15%, 20%);
+  border-radius: 3px;
+}
